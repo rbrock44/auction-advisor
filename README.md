@@ -1,37 +1,32 @@
 # Auction Advisor
 
 > This project helps assist with an in-person silent auction <br/>
-> [Live - Auction Advisor Website](https://auction-advisor.ryan-brock.com/) <br/>
+> [Live - Auction Advisor](https://auction-advisor.ryan-brock.com/) <br/>
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [How to Use](#-how-to-use)
-  - [Settings](#search)
-  - [People](#people)
-  - [Products](#products)
-  - [Purchases](#purchases)
-  - [Donations](#donations)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
+- [What's My Purpose?](#whats-my-purpose)
+- [How to Use](#how-to-use)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
   - [Run Locally](#run-locally)
   - [Test](#test)
-  - [GitHub Hooks](#github-hooks)
+  - [GitHub Actions](#github-actions)
   - [Build](#build)
   - [Deploy](#deploy)
-- [How to Contribute](#-how-to-contribute)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🧠 What's My Purpose?
+## What's My Purpose?
 
 This wesbite was created after I watched my Aunt keep track of an in-person silent auction on paper/excel.
 
 ---
 
-## 🚦 How to Use
+## How to Use
 
 ### Settings
 
@@ -52,23 +47,17 @@ Buttons - Description
   - By Products - Exports the data by products<br/>
   - Totals By Person - Exports the data by totals per person to see what people owe<br/>
 
----
-
 ### People
 
 - Add Person
   - To add a Person, a first name, last name and email is required
 - View People
 
----
-
 ### Products
 
 - Add Product
   - To add a Product, a name and description is required
 - View Products
-
----
 
 ### Purchases
 
@@ -80,8 +69,6 @@ Buttons - Description
   - To add a Purchase, a product, a person (purchaser) and amount is required
 - View Purchases
 
----
-
 ### Donations 
 
 - Add Person
@@ -91,10 +78,10 @@ Buttons - Description
 - Add Donation
   - To add a Purchase, a product, a person (donated by), a person (to credit the donation to), an estimated value and minimum sale amount is required
 - View Donations
-  
+
 ---
 
-## 🛠 Technologies
+## Technologies
 
 - Framework: `Angular 22`
 - Language: `TypeScript 6`
@@ -105,12 +92,10 @@ Buttons - Description
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-* Install [node](https://nodejs.org/en) - v16 is needed
-* Clone [repo](https://github.com/rbrock44/auction-advisor)
-
----
+- Install [Node](https://nodejs.org/en) 24 (pinned in `.nvmrc`)
+- Clone the [repo](https://github.com/rbrock44/auction-advisor)
 
 ### Run Locally
 
@@ -119,40 +104,37 @@ npm install
 npm start
 ```
 
----
+Opens at `http://localhost:4200`.
 
 ### Test
 
-- Unit
-  - ng test || npm run test
-- Integration
-  - ng e2e || npm run e2e
-        
----
+```
+npm test
+```
 
-### Github Hooks
+Unit tests run with Karma.
 
-- Build
-    - Trigger: On Push to Main
-    - Action(s): Builds application then kicks off gh page action to deploy build output
+### GitHub Actions
 
----
+- `deploy.yml`
+    - Trigger: push to `master`
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, adds the `CNAME`, publishes `dist/auction-advisor` to GitHub Pages
 
 ### Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npm run build
+```
 
----
+Output goes to `dist/auction-advisor/`.
 
 ### Deploy
 
-Run `npm run prod` to build and deploy the project. Make sure to be on `master` and that it is up to date before running the command. It's really meant to be a CI/CD action
+Pushing to `master` deploys through GitHub Actions.
 
 ---
 
-## 🤝 How to Contribute
+## How to Contribute
 
 Found a typo or a small, obvious fix? Open a PR directly.
 Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
-
----
