@@ -96,8 +96,11 @@ Buttons - Description
 
 ## 🛠 Technologies
 
-- Framework: `Angular 8`
-- Testing: `Karma`
+- Framework: `Angular 22`
+- Language: `TypeScript 6`
+- UI: `Angular Material 22`
+- Testing: `Karma 6`
+- Runtime: `Node 24`
 - Deployment: `GitHub Pages`
 
 ---
