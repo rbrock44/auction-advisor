@@ -38,7 +38,15 @@ export class EditDonationComponent extends Edit {
   ) {
     super(dialogRef);
     if (data) {
-      this.donation = data.donation;
+      // The table passes a display row, which SettingsService.edit() would ignore.
+      this.donation = new Donation({
+        id: data.donation.id,
+        productId: data.donation.productId,
+        donatedBy: data.donation.donatedBy,
+        estimatedValue: data.donation.estimatedValue,
+        creditTo: data.donation.creditTo,
+        minSellAmount: data.donation.minSellAmount
+      });
     }
 
     this.productControl.setValue(this.donation.productId);

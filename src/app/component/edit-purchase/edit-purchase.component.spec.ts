@@ -159,3 +159,32 @@ describe('EditPurchaseComponent', () => {
         });
     });
 });
+
+describe('EditPurchaseComponent opened from the table', () => {
+    it('should save the edit without the display names', () => {
+        TestBed.configureTestingModule({
+            imports: [NoopAnimationsModule, EditPurchaseComponent],
+            providers: [
+                AlertService,
+                SettingsService,
+                ExcelService,
+                {
+                    // The table hands the dialog a display row, not the saved record.
+                    provide: MAT_DIALOG_DATA,
+                    useFactory: (settings: SettingsService) => ({ purchase: settings.getPurchaseDisplay()[0] }),
+                    deps: [SettingsService]
+                },
+                { provide: MatDialogRef, useValue: { close() { } } }
+            ],
+        });
+        const settingsService = TestBed.inject(SettingsService);
+        settingsService.add(new Purchase({ id: 0, purchasedBy: 0, productId: 0, amount: 25 }));
+
+        const component = TestBed.createComponent(EditPurchaseComponent).componentInstance;
+        component.amountControl.setValue(40);
+        component.edit();
+
+        expect(settingsService.purchases).toEqual([{ id: 0, purchasedBy: 0, productId: 0, amount: 40 }]);
+        expect(JSON.parse(window.localStorage.getItem('purchases'))).toEqual([{ id: 0, purchasedBy: 0, productId: 0, amount: 40 }]);
+    });
+});

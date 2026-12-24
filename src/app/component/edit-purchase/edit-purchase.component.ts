@@ -37,7 +37,13 @@ export class EditPurchaseComponent extends Edit {
   ) {
     super(dialogRef);
     if (data) {
-      this.purchase = data.purchase;
+      // The table passes a display row, which SettingsService.edit() would ignore.
+      this.purchase = new Purchase({
+        id: data.purchase.id,
+        purchasedBy: data.purchase.purchasedBy,
+        productId: data.purchase.productId,
+        amount: data.purchase.amount
+      });
     }
 
     this.productControl = new UntypedFormControl(this.purchase.productId, [Validators.required]);

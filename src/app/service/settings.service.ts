@@ -719,16 +719,16 @@ export class SettingsService implements OnDestroy {
   public getDonationDisplay(donations: Donation[] = this.donations): DonationDisplay[] {
     return DonationDisplay.mapFromDonations(
       donations,
-      this.getProductInfoById,
-      this.getPersonInfoById
+      id => this.getProductInfoById(id),
+      id => this.getPersonInfoById(id)
     );
   }
 
   public getPurchaseDisplay(purchases: Purchase[] = this.purchases): PurchaseDisplay[] {
     return PurchaseDisplay.mapFromPurchase(
       purchases,
-      this.getProductInfoById,
-      this.getPersonInfoById
+      id => this.getProductInfoById(id),
+      id => this.getPersonInfoById(id)
     );
   }
 }

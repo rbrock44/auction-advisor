@@ -183,3 +183,32 @@ describe('EditDonationComponent', () => {
         });
     });
 });
+
+describe('EditDonationComponent opened from the table', () => {
+    it('should save the edit without the display names', () => {
+        TestBed.configureTestingModule({
+            imports: [NoopAnimationsModule, EditDonationComponent],
+            providers: [
+                AlertService,
+                SettingsService,
+                ExcelService,
+                {
+                    // The table hands the dialog a display row, not the saved record.
+                    provide: MAT_DIALOG_DATA,
+                    useFactory: (settings: SettingsService) => ({ donation: settings.getDonationDisplay()[0] }),
+                    deps: [SettingsService]
+                },
+                { provide: MatDialogRef, useValue: { close() { } } }
+            ],
+        });
+        const settingsService = TestBed.inject(SettingsService);
+        settingsService.add(new Donation({ id: 0, productId: 0, donatedBy: 0, estimatedValue: 50, creditTo: 0, minSellAmount: 10 }));
+
+        const component = TestBed.createComponent(EditDonationComponent).componentInstance;
+        component.estimatedValueControl.setValue(75);
+        component.edit();
+
+        expect(settingsService.donations).toEqual([{ id: 0, productId: 0, donatedBy: 0, estimatedValue: 75, creditTo: 0, minSellAmount: 10 }]);
+        expect(JSON.parse(window.localStorage.getItem('donations'))).toEqual([{ id: 0, productId: 0, donatedBy: 0, estimatedValue: 75, creditTo: 0, minSellAmount: 10 }]);
+    });
+});
