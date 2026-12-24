@@ -259,7 +259,7 @@ export class SettingsService implements OnDestroy {
       this.products,
       this.donations,
       this.purchases,
-      this.getPersonInfoById
+      id => this.getPersonInfoById(id)
     );
   }
 

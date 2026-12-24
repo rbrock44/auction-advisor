@@ -1,4 +1,5 @@
 import * as _ from 'lodash';
+import * as XLSX from 'xlsx';
 import { TestBed } from '@angular/core/testing';
 import { SettingsService } from './settings.service';
 import { ExcelService } from './excel.service';
@@ -287,6 +288,25 @@ describe('SettingsService auction history', () => {
 
         expect(service.products[0].name).toBe('Quilt');
         expect(service.people[0].name()).toBe('Jane Doe');
+    });
+});
+
+describe('SettingsService export all', () => {
+    it('should export recorded donations and purchases', () => {
+        const service = TestBed.inject(SettingsService);
+        // Stubbed at the file write, so the workbook itself is still built.
+        const saveSpy = vi.spyOn(TestBed.inject(ExcelService) as any, 'saveAsExcelFile').mockReturnValue(undefined);
+        service.add(new Person({ firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' }));
+        service.add(new Product({ name: 'Quilt', description: 'Handmade' }));
+        service.add(new Donation({ productId: 0, donatedBy: 0, estimatedValue: 50, creditTo: 0, minSellAmount: 10 }));
+        service.add(new Purchase({ productId: 0, purchasedBy: 0, amount: 25 }));
+
+        service.exportAll();
+
+        expect(saveSpy).toHaveBeenCalledTimes(1);
+        const workbook = XLSX.read(saveSpy.mock.calls[0][0], { type: 'array' });
+        const cells = workbook.SheetNames.map(name => XLSX.utils.sheet_to_csv(workbook.Sheets[name])).join();
+        expect(cells).toContain('Jane Doe');
     });
 });
 
