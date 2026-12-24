@@ -1,4 +1,4 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {CommonModule} from '@angular/common';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -29,8 +29,8 @@ describe('AddBarComponent', () => {
   const CLOSE = '[data-add-close]';
   const NOTE = '[data-add-note]';
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [
         CommonModule,
         NoopAnimationsModule,
@@ -48,7 +48,7 @@ describe('AddBarComponent', () => {
         ExcelService
     ]
 }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     settingsService = TestBed.inject(SettingsService);

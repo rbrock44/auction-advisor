@@ -1,4 +1,4 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {RouterTestingModule} from '@angular/router/testing';
 import {ViewBarComponent} from './view-bar.component';
 import {SettingsService} from '../../service/settings.service';
@@ -14,8 +14,8 @@ describe('ViewBarComponent', () => {
   let component;
   let settingsService: SettingsService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [
         RouterTestingModule,
         ViewBarComponent
@@ -30,7 +30,7 @@ describe('ViewBarComponent', () => {
     fixture = TestBed.createComponent(ViewBarComponent);
     component = fixture.debugElement.componentInstance;
     fixture.detectChanges();
-  }));
+  });
 
   it('should create the component', () => {
     expect(component).toBeTruthy();

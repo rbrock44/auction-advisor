@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "testSee": "ng test",
-    "test": "ng test --source-map=false",
+    "test": "ng test",
     "lint": "ng lint",
     "gh-pages": "gh-pages -d dist/auction-advisor",
     "deploy": "ng build --configuration production --base-href=https://auction-advisor.ryan-brock.com"
@@ -25,6 +25,7 @@
     "@angular/router": "^22.3.4",
     "angular-cli-ghpages": "^3.1.2",
     "file-saver": "^2.0.5",
+    "lodash": "^4.18.1",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-latest/xlsx-latest.tgz",
@@ -37,20 +38,14 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@angular/language-service": "^22.3.4",
-    "@types/jasmine": "~6.0.0",
+    "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.5",
     "angular-eslint": "^22.9.0",
     "eslint": "^10.17.0",
-    "istanbul-lib-instrument": "^6.0.3",
-    "jasmine-core": "~6.3.0",
-    "jasmine-spec-reporter": "~7.0.0",
-    "karma": "~6.4.4",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage-istanbul-reporter": "~3.0.3",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "^2.3.0",
+    "jsdom": "^31.3.0",
     "ts-node": "~10.9.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   }
 }
