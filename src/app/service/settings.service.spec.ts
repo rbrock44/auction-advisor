@@ -1,7 +1,9 @@
+import * as _ from 'lodash';
 import { TestBed } from '@angular/core/testing';
 import { SettingsService } from './settings.service';
 import { ExcelService } from './excel.service';
 import { Person } from '../model/person.model';
+import { Donation } from '../model/donation.model';
 import { Purchase } from '../model/purchase.model';
 import { Product } from '../model/product.model';
 import { Pages } from '../constants/constants';
@@ -69,6 +71,41 @@ describe('SettingsService', () => {
             expect(service.people.length).toBe(1);
             expect(service.people[0].firstName).toBe('Janet');
         });
+    });
+});
+
+describe('SettingsService after a reload', () => {
+    // A fresh injector builds a new service from localStorage, as a page reload does.
+    function reload(): SettingsService {
+        TestBed.resetTestingModule();
+        return TestBed.inject(SettingsService);
+    }
+
+    beforeEach(() => {
+        const service = TestBed.inject(SettingsService);
+        service.add(new Person({ firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' }));
+        service.add(new Product({ name: 'Quilt', description: 'Handmade' }));
+        service.add(new Donation({ productId: 0, donatedBy: 0, estimatedValue: 50 }));
+        service.add(new Purchase({ productId: 0, purchasedBy: 0, amount: 25 }));
+    });
+
+    it('should read saved records back as model instances', () => {
+        const service = reload();
+
+        expect(service.people[0].name()).toBe('Jane Doe');
+        expect(service.products[0].display()).toBe('Quilt - Handmade');
+        expect(service.donations[0]).toBeInstanceOf(Donation);
+        expect(service.purchases[0]).toBeInstanceOf(Purchase);
+    });
+
+    it('should save an edited copy of a reloaded record', () => {
+        const service = reload();
+
+        const copy = _.cloneDeep(service.purchases[0]);
+        copy.amount = 40;
+        service.edit(copy);
+
+        expect(reload().purchases[0].amount).toBe(40);
     });
 });
 

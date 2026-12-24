@@ -630,10 +630,11 @@ export class SettingsService implements OnDestroy {
     this.exportHasPopup = this.getBoolean(this.getItemOrDefault('export-has-popup', 'false'));
     this.setColor(this.getItemOrDefault('auction-color', COLOR_DEFAULT));
 
-    this.people = this.getJsonItemArray('people');
-    this.donations = this.getJsonItemArray('donations');
-    this.products = this.getJsonItemArray('products');
-    this.purchases = this.getJsonItemArray('purchases');
+    // Rebuilt as model instances so their methods, and edit(), work after a reload.
+    this.people = this.getJsonItemArray('people').map(item => new Person(item));
+    this.donations = this.getJsonItemArray('donations').map(item => new Donation(item));
+    this.products = this.getJsonItemArray('products').map(item => new Product(item));
+    this.purchases = this.getJsonItemArray('purchases').map(item => new Purchase(item));
     this.filterProducts();
 
     this.peopleSubject.next(this.people);
