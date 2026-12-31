@@ -28,7 +28,7 @@
     "lodash": "^4.18.1",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-latest/xlsx-latest.tgz",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zone.js": "~0.16.4"
   },
   "devDependencies": {
