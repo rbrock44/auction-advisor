@@ -2,7 +2,7 @@ import {Component, ChangeDetectionStrategy} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { SettingsService } from '../../service/settings.service';
 import { ConfirmationPopupComponent, ConfirmationPopupData } from '../confirmation-popup/confirmation-popup.component';
-import { EXPORT_CONFIRM_MESSAGE, SHARE_AUCTION_COPIED_MESSAGE, SHARE_AUCTION_FAILED_MESSAGE } from '../../constants/constants';
+import { EXPORT_CONFIRM_MESSAGE, EXPORT_FAILED_MESSAGE, SHARE_AUCTION_COPIED_MESSAGE, SHARE_AUCTION_FAILED_MESSAGE } from '../../constants/constants';
 import { AlertService } from '../../service/alert.service';
 import { MatIcon } from '@angular/material/icon';
 
@@ -53,7 +53,7 @@ export class HeaderComponent {
     this.service.closeOverlaysSubject.next();
 
     if (!this.service.exportHasPopup) {
-      this.service.exportAll();
+      this.downloadExport();
       return;
     }
 
@@ -65,8 +65,16 @@ export class HeaderComponent {
       width: '35vw'
     }).afterClosed().subscribe(shouldExport => {
       if (shouldExport) {
-        this.service.exportAll();
+        this.downloadExport();
       }
     });
+  }
+
+  private async downloadExport(): Promise<void> {
+    try {
+      await this.service.exportAll();
+    } catch {
+      this.alertService.error(EXPORT_FAILED_MESSAGE);
+    }
   }
 }

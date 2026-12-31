@@ -292,7 +292,7 @@ describe('SettingsService auction history', () => {
 });
 
 describe('SettingsService export all', () => {
-    it('should export recorded donations and purchases', () => {
+    it('should export recorded donations and purchases', async () => {
         const service = TestBed.inject(SettingsService);
         // Stubbed at the file write, so the workbook itself is still built.
         const saveSpy = vi.spyOn(TestBed.inject(ExcelService) as any, 'saveAsExcelFile').mockReturnValue(undefined);
@@ -301,7 +301,7 @@ describe('SettingsService export all', () => {
         service.add(new Donation({ productId: 0, donatedBy: 0, estimatedValue: 50, creditTo: 0, minSellAmount: 10 }));
         service.add(new Purchase({ productId: 0, purchasedBy: 0, amount: 25 }));
 
-        service.exportAll();
+        await service.exportAll();
 
         expect(saveSpy).toHaveBeenCalledTimes(1);
         const workbook = XLSX.read(saveSpy.mock.calls[0][0], { type: 'array' });
@@ -325,14 +325,14 @@ describe('SettingsService history export', () => {
 
     afterEach(() => window.localStorage.clear());
 
-    it('should export a summary sheet plus one sheet per saved auction', () => {
+    it('should export a summary sheet plus one sheet per saved auction', async () => {
         const spy = vi.spyOn(excel, 'exportAsExcelWorkbook').mockReturnValue(undefined);
         service.add(new Person({ firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com' }));
         service.add(new Product({ name: 'Quilt', description: 'Handmade' }));
         service.add(new Purchase({ purchasedBy: 0, productId: 0, amount: 120 }));
         service.startNewAuction();
 
-        service.exportHistoryToExcel();
+        await service.exportHistoryToExcel();
 
         const sheets = vi.mocked(spy).mock.lastCall[0];
         expect(sheets.length).toBe(2);

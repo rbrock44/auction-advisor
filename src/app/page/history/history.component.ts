@@ -8,6 +8,7 @@ import {AuctionHistoryEntry, AuctionSummary} from '../../model/auction-history.m
 import {
   DELETE_HISTORY_AUCTION_MESSAGE,
   DELETE_HISTORY_AUCTION_SUCCESS_MESSAGE,
+  EXPORT_FAILED_MESSAGE,
   EXPORT_HISTORY_SUCCESS_MESSAGE,
   LOAD_HISTORY_AUCTION_MESSAGE,
   LOAD_HISTORY_AUCTION_SUCCESS_MESSAGE,
@@ -83,9 +84,13 @@ export class HistoryComponent implements OnInit {
     });
   }
 
-  exportAll(): void {
-    this.settingsService.exportHistoryToExcel();
-    this.alertService.success(EXPORT_HISTORY_SUCCESS_MESSAGE);
+  async exportAll(): Promise<void> {
+    try {
+      await this.settingsService.exportHistoryToExcel();
+      this.alertService.success(EXPORT_HISTORY_SUCCESS_MESSAGE);
+    } catch {
+      this.alertService.error(EXPORT_FAILED_MESSAGE);
+    }
   }
 
   private getConfirmationPopup(label: string): MatDialogRef<ConfirmationPopupComponent, boolean> {

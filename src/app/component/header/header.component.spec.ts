@@ -5,8 +5,9 @@ import { expectElementPresent, expectElementToContainContent, clickElement } fro
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { SettingsService } from '../../service/settings.service';
+import { AlertService } from '../../service/alert.service';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
-import { EXPORT_CONFIRM_MESSAGE } from '../../constants/constants';
+import { EXPORT_CONFIRM_MESSAGE, EXPORT_FAILED_MESSAGE } from '../../constants/constants';
 import { PEOPLE_OPTIONS, PRODUCT_OPTIONS } from '../../constants/constants.spec';
 
 describe('HeaderComponent', () => {
@@ -122,6 +123,16 @@ describe('HeaderComponent', () => {
 
                 expect(exportSpy).toHaveBeenCalledTimes(1);
                 expect(dialogSpy).not.toHaveBeenCalled();
+            });
+
+            it('should say so when the export fails', async () => {
+                vi.spyOn(settingsService, 'exportAll').mockRejectedValue(new Error('offline'));
+                const errorSpy = vi.spyOn(TestBed.inject(AlertService), 'error');
+
+                clickElement(fixture, EXPORT_BUTTON);
+                await fixture.whenStable();
+
+                expect(errorSpy).toHaveBeenCalledWith(EXPORT_FAILED_MESSAGE);
             });
         });
 

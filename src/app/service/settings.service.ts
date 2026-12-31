@@ -252,8 +252,9 @@ export class SettingsService implements OnDestroy {
     return this.title + '_' + value;
   }
 
-  public exportAll(): void {
-    this.excelService.exportAllToExcel(
+  /** Rejects when the Excel library can't be loaded, e.g. offline. */
+  public exportAll(): Promise<void> {
+    return this.excelService.exportAllToExcel(
       this.makeExportTitle('Auction'),
       this.people,
       this.products,
@@ -425,7 +426,7 @@ export class SettingsService implements OnDestroy {
   }
 
   /** Every saved auction in one workbook: a Summary sheet, then one By Product sheet per auction. */
-  public exportHistoryToExcel(): void {
+  public exportHistoryToExcel(): Promise<void> {
     const history: AuctionHistoryEntry[] = this.getHistory();
     const summary: any[] = history.map(entry => {
       const totals: AuctionSummary = this.getAuctionSummary(entry.auction);
@@ -453,7 +454,7 @@ export class SettingsService implements OnDestroy {
       }))
     ];
 
-    this.excelService.exportAsExcelWorkbook(sheets, this.makeExportTitle('History'));
+    return this.excelService.exportAsExcelWorkbook(sheets, this.makeExportTitle('History'));
   }
 
   // A saved auction's ids point at its own people, not the running auction's.

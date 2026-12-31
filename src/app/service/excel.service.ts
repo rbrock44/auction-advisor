@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import * as FileSaver from 'file-saver';
-import * as XLSX from 'xlsx';
+import type * as Xlsx from 'xlsx';
 import {EXCEL_EXTENSION, EXCEL_TYPE} from '../constants/constants';
 import {Product} from '../model/product.model';
 import {Donation} from '../model/donation.model';
@@ -20,19 +20,23 @@ export interface ExcelSheet {
 const SHEET_NAME_MAX = 31;
 const SHEET_NAME_INVALID = /[\\/?*:[\]]/g;
 
+// Loaded on demand: it's large, and only an export needs it.
+const loadXlsx = (): Promise<typeof Xlsx> => import('xlsx');
+
 @Injectable({
   providedIn: 'root'
 })
 export class ExcelService {
-  public exportAllToExcel(
+  public async exportAllToExcel(
     title: string,
     people: Person[],
     products: Product[],
     donations: Donation[],
     purchases: Purchase[],
     personInfo: (value: number) => string
-  ): void {
-    const workbook: XLSX.WorkBook = {
+  ): Promise<void> {
+    const XLSX = await loadXlsx();
+    const workbook: Xlsx.WorkBook = {
       Sheets: {
         [TOTALS_SHEET]: XLSX.utils.json_to_sheet(this.buildTotalsRows(people, donations, purchases, personInfo)),
         [BY_PRODUCT_SHEET]: XLSX.utils.json_to_sheet(this.buildByProductRows(products, donations, purchases, personInfo)),
@@ -47,8 +51,9 @@ export class ExcelService {
   }
 
   /** One workbook, one sheet per entry. Names are cleaned and de-duplicated to satisfy Excel. */
-  public exportAsExcelWorkbook(sheets: ExcelSheet[], title: string): void {
-    const workbook: XLSX.WorkBook = XLSX.utils.book_new();
+  public async exportAsExcelWorkbook(sheets: ExcelSheet[], title: string): Promise<void> {
+    const XLSX = await loadXlsx();
+    const workbook: Xlsx.WorkBook = XLSX.utils.book_new();
     const used = new Set<string>();
 
     sheets.forEach(sheet => {
