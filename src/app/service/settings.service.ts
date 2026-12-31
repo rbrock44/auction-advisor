@@ -26,6 +26,7 @@ import {
 // "z" = deflate-compressed JSON, "j" = plain JSON (browsers without CompressionStream).
 export const SHARE_PARAM = 'auction';
 const HISTORY_KEY = 'history';
+const DAMAGED_SUFFIX = '-damaged';
 // Oldest auctions drop off past this, so history can't fill up localStorage.
 const HISTORY_LIMIT = 100;
 
@@ -669,7 +670,30 @@ export class SettingsService implements OnDestroy {
 
   getJsonItemArray(key: string): any[] {
     const item: string = window.localStorage.getItem(key);
-    return !this.isNullOrUndefined(item) ? JSON.parse(item) : [];
+    if (this.isNullOrUndefined(item)) {
+      return [];
+    }
+
+    try {
+      const parsed: unknown = JSON.parse(item);
+      if (Array.isArray(parsed)) {
+        return parsed.filter(entry => entry && typeof entry === 'object');
+      }
+    } catch {
+      // Falls through to the same handling as any other value that isn't a list.
+    }
+
+    this.keepDamagedItem(key, item);
+    return [];
+  }
+
+  // The next save overwrites the key, so the text is set aside in case it can be repaired by hand.
+  private keepDamagedItem(key: string, item: string): void {
+    try {
+      window.localStorage.setItem(key + DAMAGED_SUFFIX, item);
+    } catch {
+      // No room for a copy; opening the app matters more.
+    }
   }
 
   private saveToLocalStorage(): void {

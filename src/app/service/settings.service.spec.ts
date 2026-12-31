@@ -291,6 +291,40 @@ describe('SettingsService auction history', () => {
     });
 });
 
+describe('SettingsService damaged storage', () => {
+    const create = () => {
+        TestBed.configureTestingModule({
+            providers: [SettingsService, ExcelService, provideLocationMocks()]
+        });
+        return TestBed.inject(SettingsService);
+    };
+
+    beforeEach(() => window.localStorage.clear());
+    afterEach(() => window.localStorage.clear());
+
+    it('should open with the other lists when one cannot be read, and keep its text', () => {
+        window.localStorage.setItem('people', '[{"id":0,"firstNa');
+        window.localStorage.setItem('products', '[{"id":0,"name":"Quilt"}]');
+
+        const service = create();
+
+        expect(service.people).toEqual([]);
+        expect(service.products[0].name).toBe('Quilt');
+        service.add(new Product({ name: 'Pie', description: 'desc' }));
+        expect(window.localStorage.getItem('people-damaged')).toBe('[{"id":0,"firstNa');
+    });
+
+    it('should treat a value that is not a list as empty and skip empty entries', () => {
+        window.localStorage.setItem('donations', '{"id":1}');
+        window.localStorage.setItem('purchases', '[null,{"id":3,"productId":0,"purchasedBy":0,"amount":5}]');
+
+        const service = create();
+
+        expect(service.donations).toEqual([]);
+        expect(service.purchases.map(purchase => purchase.id)).toEqual([3]);
+    });
+});
+
 describe('SettingsService export all', () => {
     it('should export recorded donations and purchases', async () => {
         const service = TestBed.inject(SettingsService);
