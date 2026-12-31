@@ -39,6 +39,11 @@
                 "glob": "sitemap.xml",
                 "input": "src/assets",
                 "output": "/"
+              },
+              {
+                "glob": "404.html",
+                "input": "src/assets",
+                "output": "/"
               }
             ],
             "styles": [
